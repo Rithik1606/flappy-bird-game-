@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Flappy Bird</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #0f0f1e;
+            background-image: radial-gradient(#1f1f3f 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI';
+            color: #00f5ff;
+        }
+        .container {
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #00f5ff;
+            box-shadow: 0 0 25px #00f5ff;
+            width: 320px;
+            text-align: center;
+        }
+        input {
+            background: #0f0f1e;
+            color: #00f5ff;
+            border: 1px solid #00f5ff;
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            outline: none;
+        }
+        button {
+            background: #00f5ff;
+            color: #0f0f1e;
+            font-weight: bold;
+            width: 95%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+        button:hover { background: #00d4e0; }
+        hr { border: 1px solid #00f5ff; margin: 20px 0; opacity: 0.5; }
+        #result { font-size: 16px; margin-top: 10px; height: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+    <input type="text" id="newUser" placeholder="Create Username">
+    <input type="password" id="newPass" placeholder="Create Password">
+    <button onclick="register()">Register</button>
+
+    <hr>
+
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login & Play</button>
+
+    <h3 id="result"></h3>
+</div>
+
+<script>
+// Load saved account
+let savedUser = localStorage.getItem("user") || "";
+let savedPass = localStorage.getItem("pass") || "";
+
+function register() {
+    savedUser = document.getElementById("newUser").value;
+    savedPass = document.getElementById("newPass").value;
+    if(savedUser == "" || savedPass == ""){ alert("Please fill both fields"); return; }
+    
+    localStorage.setItem("user", savedUser);
+    localStorage.setItem("pass", savedPass);
+    alert("Account Created Successfully!");
+    document.getElementById("newUser").value = "";
+    document.getElementById("newPass").value = "";
+}
+
+function login() {
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+
+    if(user === savedUser && pass === savedPass && savedUser !== "") {
+        localStorage.setItem("loggedInUser", user);
+        document.getElementById("result").innerHTML = "✅ Login Successful! Loading Game...";
+        document.getElementById("result").style.color = "#00ff88";
+        
+        // NAVIGATION: Go to game page
+        setTimeout(() => {
+            window.location.href = "game.html";
+        }, 1000);
+        
+    } else {
+        document.getElementById("result").innerHTML = "❌ Invalid Username or Password!";
+        document.getElementById("result").style.color = "#ff0044";
+    }
+}
+</script>
+
+</body>
+</html>
